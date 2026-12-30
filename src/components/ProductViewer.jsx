@@ -3,16 +3,20 @@ import clsx from "clsx";
 import { Canvas } from "@react-three/fiber"
 import { OrbitControls } from "@react-three/drei";
 import MacbookModel14 from "./models/Macbook-14";
-import StudioLight from "./StudioLight";
+import StudioLight from "./three/StudioLight.jsx";
+import {useMediaQuery} from "react-responsive";
+import ModelSwitcher from './three/ModelSwitcher.jsx'
 
 const ProductViewer = () => {
     const { color, scale, setColor, setScale } = useMacBookStore();
+
+    const isMobile = useMediaQuery({query: '(max-width: 1024px)'});
 
     return (
         <section id="product-viewer">
             <h2>Take a closer look</h2>
             <div className="controls">
-                <p className="info">MacbookPro {scale} in {color}</p>
+                <p className="info">MacbookPro Available in 14" and 16" in Space Gray & Dark colours.</p>
 
                 <div className="flex-center gap-5 mt-5">
                     <div className="color-control">
@@ -51,9 +55,9 @@ const ProductViewer = () => {
 
                 <StudioLight />
 
-                <MacbookModel14 scale={0.06} position={[0, 0, 0]}/>
+                
 
-                <OrbitControls enableZoom={false}/>
+                <ModelSwitcher scale={isMobile ? scale -0.03 : scale} isMobile={isMobile}/>
             </Canvas>
         </section>
     )
