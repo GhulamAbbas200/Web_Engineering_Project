@@ -17,7 +17,7 @@ const Highlights = () => {
             duration: 1,
             ease: 'power1.inOut'
         });
-    })
+    }, { dependencies: [isMobile], revertOnUpdate: true });
 
     return (
         <section id="highlights">

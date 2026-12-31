@@ -13,7 +13,6 @@ import gsap from 'gsap';
 const ModelScroll = () => {
     const groupRef = useRef(null);
     const isMobile = useMediaQuery({ query: '(max-width: 1024px)'})
-    const { setTexture } = useMacbookStore();
 
     // Pre-load all feature videos during component mount
     useEffect(() => {
@@ -60,21 +59,20 @@ const ModelScroll = () => {
         }
 
         // Content & Texture Sync
-        timeline
-            .call(() => setTexture('/videos/feature-1.mp4'))
-            .to('.box1', { opacity: 1, y: 0, delay: 1 })
+        const featureStarts = featureSequence.map(({ boxClass, delay }) => {
+            const start = timeline.duration();
+            timeline.to(boxClass, { opacity: 1, y: 0, delay });
+            return start;
+        });
 
-            .call(() => setTexture('/videos/feature-2.mp4'))
-            .to('.box2', { opacity: 1, y: 0 })
+        timeline.eventCallback('onUpdate', () => {
+            const time = timeline.time();
+            const index = featureStarts.findLastIndex((start) => start <= time);
+            const videoPath = featureSequence[index].videoPath;
+            const { texture, setTexture } = useMacbookStore.getState();
 
-            .call(() => setTexture('/videos/feature-3.mp4'))
-            .to('.box3', { opacity: 1, y: 0 })
-
-            .call(() => setTexture('/videos/feature-4.mp4'))
-            .to('.box4', { opacity: 1, y: 0})
-
-            .call(() => setTexture('/videos/feature-5.mp4'))
-            .to('.box5', { opacity: 1, y: 0 })
+            if (texture !== videoPath) setTexture(videoPath);
+        });
     }, []);
 
     return (

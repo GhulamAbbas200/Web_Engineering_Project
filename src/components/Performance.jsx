@@ -61,7 +61,7 @@ const Performance = () => {
                 tl.to(selector, vars, 0);
             });
         },
-        { scope: sectionRef, dependencies: [isMobile] }
+        { scope: sectionRef, dependencies: [isMobile], revertOnUpdate: true }
     );
 
     return (
