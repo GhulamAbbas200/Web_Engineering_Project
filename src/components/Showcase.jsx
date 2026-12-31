@@ -22,7 +22,7 @@ const Showcase = () => {
                     transform: 'scale(1.1)'
                 }).to('.content', { opacity: 1, y: 0, ease: 'power1.in' });
         }
-    }, [isTablet])
+    }, { dependencies: [isTablet], revertOnUpdate: true })
 
     return (
         <section id="showcase">
@@ -44,7 +44,7 @@ const Showcase = () => {
                                 <span className="text-white">
                                     M4, the next generation of Apple silicon
                                 </span>
-                                . M4 powers
+                                .
                             </p>
                             <p>
                                 It drives Apple Intelligence on iPad Pro, so you can write, create, and accomplish more with ease. All in a design that’s unbelievably thin, light, and powerful.
